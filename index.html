@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eng Amer Karim — Khayal | خيال: مسرح الظل</title>
+<meta name="description" content="خيال: مسرح ظل تفاعلي — حرّك النور فيتحرك الظل، اكتب سطر الحكاية، واسمع الطبلة. من Eng Amer Karim.">
+<style>
+  :root{--ink:#f2ece0;--dim:#b9ab92;--line:rgba(230,205,160,.16);--accent:#ffc46b;--paper:#f4e7cf;--bg:#0b0705}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:linear-gradient(180deg,rgba(11,7,5,.95),rgba(11,7,5,.6));border-bottom:1px solid var(--line)}
+  .bar{max-width:1080px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .brand{display:flex;flex-direction:column;line-height:1.15}
+  .brand b{font-size:15px;letter-spacing:.3px}
+  .brand span{font-size:11.5px;color:var(--dim)}
+  nav{display:flex;flex-wrap:wrap;gap:6px}
+  nav button{background:transparent;border:1px solid var(--line);color:var(--dim);padding:7px 12px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;transition:.18s}
+  nav button:hover{color:var(--ink);border-color:rgba(255,196,107,.5)}
+  nav button.on{color:#1a1005;background:var(--accent);border-color:var(--accent);font-weight:700}
+  main{max-width:1080px;margin:0 auto;padding:0 14px 60px}
+  section{padding:26px 0 8px;scroll-margin-top:78px}
+  h1{font-size:clamp(23px,5.4vw,42px);margin:16px 0 6px;line-height:1.2}
+  h1 small{display:block;font-size:clamp(13px,3vw,17px);color:var(--dim);font-weight:400;margin-top:8px;line-height:1.7}
+  h2{font-size:clamp(17px,3.4vw,22px);margin:0 0 6px}
+  p{line-height:1.85;color:#ddd2c2;margin:8px 0}
+  .muted{color:var(--dim);font-size:13.5px}
+  .stage{position:relative;margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#070402;touch-action:none;box-shadow:0 22px 60px -30px #000}
+  #stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+  #scenes{z-index:1}
+  #glow{z-index:2}
+  #light{z-index:3;cursor:grab;touch-action:none}
+  .hud{position:absolute;z-index:4;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+  .hud span{background:rgba(20,12,6,.72);border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:#f0e4cf}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  button.act{font:inherit;font-size:13.5px;padding:10px 16px;border-radius:12px;cursor:pointer;background:rgba(255,196,107,.12);color:var(--ink);border:1px solid rgba(255,196,107,.42);transition:.16s}
+  button.act:hover{background:rgba(255,196,107,.22)}
+  button.act.ghost{background:transparent;border-color:var(--line);color:var(--dim)}
+  button.act.gold{background:var(--accent);color:#1a1005;border-color:var(--accent);font-weight:700}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:16px}
+  .card{background:rgba(28,19,11,.6);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h3{margin:0 0 6px;font-size:15px;color:var(--paper)}
+  .card p{font-size:13.5px;margin:4px 0}
+  input[type=text],input[type=range]{width:100%}
+  input[type=text]{padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(12,8,4,.85);color:var(--ink);font:inherit;font-size:14px}
+  input[type=range]{accent-color:var(--accent);margin:8px 0}
+  .log{margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:13px;max-height:180px;overflow:auto}
+  .log div{border-right:2px solid rgba(255,196,107,.5);padding:4px 10px 4px 0;color:#e7dbc9}
+  .line{font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.9;color:var(--paper);min-height:60px;background:rgba(10,6,3,.5);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+  footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 14px 40px;text-align:center;color:var(--dim);font-size:12.5px}
+  footer b{color:var(--ink)}
+  .toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translate(-50%,20px);background:rgba(24,15,8,.96);border:1px solid rgba(255,196,107,.45);color:#f5ead8;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:520px){.bar{padding:10px 12px}nav button{padding:6px 10px;font-size:12px}.hud{left:8px;bottom:8px;font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><b>Eng Amer Karim</b><span>خيال · مسرح الظل</span></div>
+    <nav id="nav">
+      <button data-go="s-stage" class="on">المسرح</button>
+      <button data-go="s-story">الحكاية</button>
+      <button data-go="s-drum">الطبلة</button>
+      <button data-go="s-about">عن الموقع</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="s-stage">
+    <h1>خيال
+      <small>مسرح ظل صغير. حرّك النور بإصبعك، والعروسة تتحرك معاك على الشاشة.</small>
+    </h1>
+    <div class="stage" id="stage">
+      <canvas id="scenes"></canvas>
+      <canvas id="glow"></canvas>
+      <canvas id="light"></canvas>
+      <div class="hud">
+        <span id="hudPos">النور: في النص</span>
+        <span id="hudShadow">الظل: متوسط</span>
+        <span id="hudBeat">الطبلة: مقفولة</span>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="act gold" id="btnNight">ليل أغمق</button>
+      <button class="act" id="btnSwing">خلّيها تتنطط</button>
+      <button class="act ghost" id="btnFreeze">ثبّت المشهد</button>
+    </div>
+    <p class="muted">المشهد بيتحرك لوحده كمان: العروسة بتتنفّس وبتتحرك شوية، والنور بيلعب على الشاشة. المس الشاشة أو حرّك المواس عليها، والنور يمشي معاك والظل يتغير طوله.</p>
+  </section>
+
+  <section id="s-story">
+    <h2>الحكاية</h2>
+    <p>اكتب سطر من حكايتك، وهيظهر على شاشة الظل بخط الحكايات. كل سطر بيتسجل تحت بالوقت، وتقدر تنزّل السطر اللي بعده وتعمل حكاية كاملة.</p>
+    <input type="text" id="storyInput" maxlength="80" placeholder="مثال: وكان في ليل بيحكي لحد" aria-label="سطر الحكاية">
+    <div class="tools">
+      <button class="act gold" id="btnAddLine">ضيف السطر</button>
+      <button class="act" id="btnNextLine">السطر اللي بعده</button>
+      <button class="act ghost" id="btnClearStory">امسح الحكاية</button>
+    </div>
+    <div class="line" id="nowLine">لسه مفيش سطر على الشاشة.</div>
+    <div class="log" id="storyLog"></div>
+  </section>
+
+  <section id="s-drum">
+    <h2>الطبلة</h2>
+    <p>الطبلة والدف والتصفيق كلهم متولّدين في المتصفح، مفيش أي ملف صوت. دوس على المسرح أو على أزرار الإيقاع.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>إيقاع المسرح</h3>
+        <div class="tools">
+          <button class="act" id="btnBeatOn">شغّل الإيقاع</button>
+          <button class="act ghost" id="btnBeatOff">اقفل الإيقاع</button>
+        </div>
+        <p class="muted" id="beatState">الإيقاع مقفول.</p>
+        <label class="muted" for="tempo">سرعة الإيقاع</label>
+        <input type="range" id="tempo" min="50" max="140" value="84" aria-label="سرعة الإيقاع">
+      </div>
+      <div class="card">
+        <h3>دقّ بنفسك</h3>
+        <div class="tools">
+          <button class="act gold" id="btnDrum">طبلة</button>
+          <button class="act" id="btnClap">تصفيق</button>
+        </div>
+        <p class="muted" id="hitCount">عدد الدقّات: 0</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-about">
+    <h2>عن الموقع</h2>
+    <p>خيال مسرح ظل مرسوم بالكود على canvas. مفيش صور ولا فيديو ولا أي شخص تاني في الموقع: العروسة ظل، والنور دايرة ضوء، والحكاية كلام من عندك.</p>
+    <p>الموقع من تصميم وبرمجة <b>Eng Amer Karim</b>، وبيشتغل على الموبايل والكمبيوتر من غير تسجيل ولا بيانات بتتبعت لحد.</p>
+    <div class="grid">
+      <div class="card"><h3>حركة</h3><p class="muted">ظل بيتحرك مع النور، وعروسة بتتنفّس.</p></div>
+      <div class="card"><h3>تفاعل</h3><p class="muted">تسحب النور بإصبعك وتكتب سطر الحكاية.</p></div>
+      <div class="card"><h3>صوت</h3><p class="muted">طبلة وتصفيق وإيقاع، كله متولّد في المتصفح.</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <b>Eng Amer Karim</b> · خيال · مسرح الظل
+  <div class="muted" style="margin-top:6px">مفيش صور ولا فيديو. كل حاجة مرسومة بالكود.</div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById('stage');
+var cS=document.getElementById('scenes'),cG=document.getElementById('glow'),cL=document.getElementById('light');
+var S=cS.getContext('2d'),G=cG.getContext('2d'),Lc=cL.getContext('2d');
+var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+var lx=0.5,ly=0.5,targetX=0.5,targetY=0.5,dragging=false;
+var dark=0.55,frozen=false,hop=0,hopT=0;
+var storyLines=[],hits=0;
+var t=0;
+
+function toast(m){var el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},1800);}
+
+function resize(){
+  var r=stage.getBoundingClientRect();
+  var h=Math.max(280,Math.min(Math.round(window.innerHeight*0.54),540));
+  stage.style.height=h+'px';
+  W=Math.round(r.width)||stage.clientWidth; H=h;
+  [cS,cG,cL].forEach(function(c){c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);c.style.width=W+'px';c.style.height=H+'px';});
+  S.setTransform(DPR,0,0,DPR,0,0);G.setTransform(DPR,0,0,DPR,0,0);Lc.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener('resize',function(){clearTimeout(resize._t);resize._t=setTimeout(resize,160);});
+
+function screen(){
+  var g=S.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#1a0f07');g.addColorStop(.5,'#2a1a0c');g.addColorStop(1,'#120b05');
+  S.fillStyle=g;S.fillRect(0,0,W,H);
+  var cx=W*0.5,cy=H*0.45;
+  var lit=S.createRadialGradient(cx,cy,10,cx,cy,Math.max(W,H)*0.62);
+  lit.addColorStop(0,'rgba(255,208,140,'+(0.34+dark*0.30)+')');
+  lit.addColorStop(.55,'rgba(226,168,96,'+(0.16+dark*0.16)+')');
+  lit.addColorStop(1,'rgba(60,34,14,0.05)');
+  S.fillStyle=lit;S.fillRect(0,0,W,H);
+  S.strokeStyle='rgba(255,220,170,'+(0.10+dark*0.12)+')';
+  S.lineWidth=2;S.strokeRect(10,10,W-20,H-20);
+  S.strokeStyle='rgba(255,220,170,0.06)';
+  S.strokeRect(18,18,W-36,H-36);
+}
+
+function puppet(x,y,s,alpha,swing){
+  S.save();
+  S.translate(x,y);S.scale(s,s);
+  S.fillStyle='rgba(26,14,7,'+alpha+')';
+  S.strokeStyle='rgba(26,14,7,'+alpha+')';
+  S.lineCap='round';
+  // head
+  S.beginPath();S.arc(0,-58,15,0,6.284);S.fill();
+  // body
+  S.beginPath();S.moveTo(0,-44);S.lineTo(0,8);S.lineWidth=15;S.stroke();
+  // arms
+  S.lineWidth=8;
+  S.beginPath();S.moveTo(0,-34);S.lineTo(-30,-14+swing*10);S.stroke();
+  S.beginPath();S.moveTo(0,-34);S.lineTo(30,-16-swing*10);S.stroke();
+  // legs
+  S.lineWidth=9;
+  S.beginPath();S.moveTo(0,8);S.lineTo(-16,52);S.stroke();
+  S.beginPath();S.moveTo(0,8);S.lineTo(17,52);S.stroke();
+  S.restore();
+}
+
+function drawScene(dt){
+  screen();
+  var px=W*0.5, py=H*0.62+hop;
+  var dx=(lx-0.5)*W, dy=(ly-0.5)*H;
+  var ox=px-dx*0.22, oy=py-dy*0.16;
+  var s=1.02+Math.abs(dx)/W*0.22;
+  var swing=Math.sin(t*1.6)*0.6+Math.sin(t*0.7)*0.4;
+  // soft double shadow
+  S.save();
+  S.globalAlpha=0.5;
+  S.filter='blur(6px)';
+  puppet(ox+6,oy+4,s*1.02,0.55,swing);
+  S.filter='none';
+  S.restore();
+  puppet(ox,oy,s,0.88,swing);
+  // light source on screen edge
+  var gx=lx*W, gy=ly*H;
+  var lg=S.createRadialGradient(gx,gy,2,gx,gy,Math.min(W,H)*0.55);
+  lg.addColorStop(0,'rgba(255,226,170,'+(0.30+dark*0.22)+')');
+  lg.addColorStop(.35,'rgba(255,190,110,0.10)');
+  lg.addColorStop(1,'rgba(0,0,0,0)');
+  S.fillStyle=lg;S.fillRect(0,0,W,H);
+  // vignette
+  var vg=S.createRadialGradient(W*0.5,H*0.5,Math.min(W,H)*0.35,W*0.5,H*0.5,Math.max(W,H)*0.75);
+  vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,'+(0.55+dark*0.2)+')');
+  S.fillStyle=vg;S.fillRect(0,0,W,H);
+  // story line on the screen
+  if(storyLines.length){
+    var last=storyLines[storyLines.length-1];
+    S.save();
+    S.font='600 '+Math.max(14,Math.min(26,Math.round(W/30)))+'px Georgia,serif';
+    S.textAlign='center';S.fillStyle='rgba(255,238,208,'+(0.72+dark*0.18)+')';
+    S.shadowColor='rgba(0,0,0,.6)';S.shadowBlur=8;
+    S.fillText(last, W/2, H*0.14, W*0.9);
+    S.restore();
+  }
+  document.getElementById('hudShadow').textContent='الظل: '+(Math.abs(dx)>W*0.25?'طويل':'متوسط');
+  document.getElementById('hudPos').textContent='النور: '+(lx<0.34?'شمال':(lx>0.66?'يمين':'في النص'));
+}
+
+function drawLantern(){
+  Lc.clearRect(0,0,W,H);
+  var gx=lx*W, gy=ly*H;
+  var g=Lc.createRadialGradient(gx,gy,1,gx,gy,60);
+  g.addColorStop(0,'rgba(255,214,150,0.85)');
+  g.addColorStop(.35,'rgba(255,180,90,0.35)');
+  g.addColorStop(1,'rgba(255,150,60,0)');
+  Lc.fillStyle=g;Lc.beginPath();Lc.arc(gx,gy,60,0,6.284);Lc.fill();
+  Lc.beginPath();Lc.fillStyle='rgba(255,240,205,0.95)';Lc.arc(gx,gy,7,0,6.284);Lc.fill();
+  Lc.beginPath();Lc.strokeStyle='rgba(255,220,170,0.6)';Lc.lineWidth=1.4;Lc.arc(gx,gy,13,0,6.284);Lc.stroke();
+}
+
+function pos(e){
+  var r=cL.getBoundingClientRect();
+  return {x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))};
+}
+cL.addEventListener('pointerdown',function(e){dragging=true;var p=pos(e);targetX=p.x;targetY=p.y;try{cL.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();});
+cL.addEventListener('pointermove',function(e){if(!dragging)return;var p=pos(e);targetX=p.x;targetY=p.y;e.preventDefault();});
+function up(){dragging=false;}
+cL.addEventListener('pointerup',up);cL.addEventListener('pointercancel',up);cL.addEventListener('pointerleave',up);
+cL.addEventListener('click',function(){drum();});
+
+var AC=null,master=null,beatTimer=null,beatOn=false,tempo=84;
+function ensureAudio(){
+  if(AC)return true;
+  var Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return false;
+  AC=new Ctx();master=AC.createGain();master.gain.value=0.85;master.connect(AC.destination);
+  return true;
+}
+function drum(){
+  if(!ensureAudio())return;
+  if(AC.state==='suspended')AC.resume();
+  var now=AC.currentTime;
+  var o=AC.createOscillator(),g=AC.createGain();
+  o.type='sine';o.frequency.setValueAtTime(150,now);
+  o.frequency.exponentialRampToValueAtTime(52,now+0.20);
+  g.gain.setValueAtTime(0.55,now);
+  g.gain.exponentialRampToValueAtTime(0.001,now+0.28);
+  o.connect(g);g.connect(master);o.start(now);o.stop(now+0.30);
+  var n=AC.createBufferSource(),len=Math.floor(AC.sampleRate*0.06);
+  var b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+  n.buffer=b;
+  var hp=AC.createBiquadFilter();hp.type='bandpass';hp.frequency.value=1400;
+  var ng=AC.createGain();ng.gain.value=0.22;
+  n.connect(hp);hp.connect(ng);ng.connect(master);n.start(now);
+  hits++;document.getElementById('hitCount').textContent='عدد الدقّات: '+hits;
+}
+function clap(){
+  if(!ensureAudio())return;
+  if(AC.state==='suspended')AC.resume();
+  var now=AC.currentTime;
+  for(var k=0;k<3;k++){
+    var at=now+k*0.035;
+    var n=AC.createBufferSource(),len=Math.floor(AC.sampleRate*0.09);
+    var b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);
+    for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4);
+    n.buffer=b;
+    var bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1900;bp.Q.value=1.1;
+    var g=AC.createGain();g.gain.value=0.16;
+    n.connect(bp);bp.connect(g);g.connect(master);n.start(at);
+  }
+}
+function beatStep(){
+  if(!beatOn)return;
+  var step=Math.floor(Date.now()/(60000/tempo))%4;
+  if(step===0||step===2)drum(); else clap();
+}
+function startBeat(){
+  if(!ensureAudio())return;
+  if(AC.state==='suspended')AC.resume();
+  beatOn=true;beatTimer=setInterval(beatStep,60000/tempo/2);
+  document.getElementById('beatState').textContent='الإيقاع شغّال على '+tempo+' دقّة في الدقيقة.';
+  document.getElementById('hudBeat').textContent='الطبلة: شغّالة';
+}
+function stopBeat(){
+  beatOn=false;if(beatTimer)clearInterval(beatTimer);beatTimer=null;
+  document.getElementById('beatState').textContent='الإيقاع مقفول.';
+  document.getElementById('hudBeat').textContent='الطبلة: مقفولة';
+}
+
+document.getElementById('btnBeatOn').addEventListener('click',function(){startBeat();toast('الإيقاع بدأ');});
+document.getElementById('btnBeatOff').addEventListener('click',function(){stopBeat();toast('الإيقاع وقف');});
+document.getElementById('btnDrum').addEventListener('click',function(){drum();});
+document.getElementById('btnClap').addEventListener('click',function(){clap();});
+document.getElementById('tempo').addEventListener('input',function(){
+  tempo=+this.value;
+  if(beatOn){clearInterval(beatTimer);beatTimer=setInterval(beatStep,60000/tempo/2);}
+  document.getElementById('beatState').textContent=beatOn?('الإيقاع شغّال على '+tempo+' دقّة في الدقيقة.'):'الإيقاع مقفول.';
+});
+document.getElementById('btnNight').addEventListener('click',function(){
+  dark=dark>=0.85?0.35:dark+0.18;
+  toast(dark>=0.85?'الليل بقى أغمق':'الشاشة بقى فيها نور أكتر');
+});
+document.getElementById('btnSwing').addEventListener('click',function(){
+  hopT=1;toast('العروسة اتنتطت');
+});
+document.getElementById('btnFreeze').addEventListener('click',function(){
+  frozen=!frozen;
+  this.textContent=frozen?'رجّع الحركة':'ثبّت المشهد';
+  toast(frozen?'المشهد وقف':'المشهد رجع يتحرك');
+});
+document.getElementById('btnAddLine').addEventListener('click',function(){
+  var inp=document.getElementById('storyInput');
+  var v=(inp.value||'').trim();
+  if(!v){toast('اكتب سطر الأول');return;}
+  pushLine(v);inp.value='';
+});
+document.getElementById('btnNextLine').addEventListener('click',function(){
+  var pool=['وكان في ليل بيحكي لحد','والنور كان بيمشي لوحده','وقلبي كان بيسمع الطبلة','والستارة وقعت والساعة قامت'];
+  var v=pool[Math.floor(Math.random()*pool.length)];
+  pushLine(v);
+});
+function pushLine(v){
+  storyLines.push(v);
+  if(storyLines.length>30)storyLines.shift();
+  document.getElementById('nowLine').textContent=v;
+  var log=document.getElementById('storyLog');
+  var d=document.createElement('div');
+  var n=new Date();
+  d.textContent=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2)+' — '+v;
+  log.insertBefore(d,log.firstChild);
+  toast('السطر طلع على الشاشة');
+}
+document.getElementById('btnClearStory').addEventListener('click',function(){
+  storyLines=[];document.getElementById('storyLog').innerHTML='';
+  document.getElementById('nowLine').textContent='لسه مفيش سطر على الشاشة.';
+  toast('الحكاية اتمسحت');
+});
+
+var navBtns=[].slice.call(document.querySelectorAll('#nav button'));
+navBtns.forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-go'));
+    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+    navBtns.forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+  });
+});
+
+var last=performance.now();
+function loop(now){
+  var dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(!frozen){
+    t+=dt;
+    lx+=(targetX-lx)*Math.min(1,dt*6);
+    ly+=(targetY-ly)*Math.min(1,dt*6);
+    if(hopT>0){hop=Math.sin((1-hopT)*Math.PI)*-26;hopT-=dt*1.6;if(hopT<0){hopT=0;hop=0;}}
+  }
+  drawScene(dt);
+  drawLantern();
+  requestAnimationFrame(loop);
+}
+resize();
+setTimeout(function(){if(!W||!H)resize();requestAnimationFrame(loop);},30);
+window.__khayal={state:function(){return {lx:+lx.toFixed(3),ly:+ly.toFixed(3),dark:+dark.toFixed(2),lines:storyLines.length,hits:hits,beatOn:beatOn,frozen:frozen};}};
+})();
+</script>
+</body>
+</html>
